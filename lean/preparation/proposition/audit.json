@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n<56 时任何嵌入都因点数不足而失败。n=56 时每个嵌入占满宿主。对 n>56，从某个 56 点子图的强制性可推出 P(n)，而一般副本只给出到整个宿主的单射。原文的 a=27 是所列第二个区段的上端点。",
+      "clause": "ramsey-equality",
+      "conclusion": "若 R=56，由最小值的定义得 P(56)。若 P(56)，取最小值得 R≤56，树阶又给 R≥56，故 R=56。P(56) 中树嵌入是同势有限集上的单射，故为双射。反向从 Lean 双射和逐树边的避色限制得到普通副本。",
+      "definitions": "定义 1.1 的 R^3_2 是三种可用色中漏掉至少一种颜色的副本所需的最小宿主阶。D(27,27) 是有 2+27+27 个互异顶点的平衡双星。目标顶点类型是这三个有限集合的不交和。",
+      "dependencies": "用 Definition 1.1、普通子图嵌入、有限 Ramsey 定理、树阶下界及有限单射等势原理。Lean 的实现为 TopEdgeLabeling、Fin、Sum、Equiv 与 labelGraph。",
+      "hypotheses": "三个颜色可未用，宿主是完全图，副本为普通子图。任意副本含 56 个顶点。有限 Ramsey 定理保证 P(n) 对某个 n 成立，论文推论 3.2 在该实例给出 n=83 的上界。",
+      "nonvacuity": "常值边染色表明染色域非空。颜色全相同的一个实例满足存在条件，而固定上游的 K56 反例表明 P(56) 本身为假。假值在等价的两边一致。",
+      "quantifiers": "先在固定 t=3、a=b=27 下定义 P(n) 为对每个 K_n 边染色，存在一个颜色与一个共同避开它的副本。Ramsey 数是在自然数宿主阶 n 上使 P(n) 成立的最小元。冻结命题等价于 P(56)。",
+      "scope_and_credit": "新 README 第 5、28 行和 Target 第 4 至 12 行落实 Khamseh 与 Safareh 在 Problem 9.1 第二句所提的 a=27 等式。提问与树阶下界归于两位论文作者，K56 的反例归于 Trureturing。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://arxiv.org/pdf/2612.18292v1#page=7 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 K55 仍缺一个顶点。K56 上的任一双射使用全部 56 个点。对于 n=57，普通副本可留下一个顶点。",
+      "clause": "tree-order-lower-bound",
+      "conclusion": "56 个互异顶点不能注入不足 56 个顶点的集合，故任一较小宿主阶都无法强制副本。到 56 点时单射必为双射，解释冻结目标中的 ≃。",
+      "definitions": "两个中心由 Bool 的两个元素表示。两个带不同 Sum 标签的 Fin 27 表示左右叶组，三类顶点彼此不交。总阶是 2+27+27。",
+      "dependencies": "用 Bool 与 Fin 的基数、不交和基数加法、有限集单射基数不等式、等势有限集上的单射满射性及 Ramsey 数最小值定义。",
+      "hypotheses": "副本的点映射是单射，宿主具有 n 个不同顶点。这个计数对所有颜色分配都成立，且所取 Ramsey 数存在。",
+      "nonvacuity": "K55 有常值染色，故缺少树是实际的反例条件。K56 上可以将两中心映到 0、1，两叶组依次映到 2 至 28、29 至 55，实际得到双射。",
+      "quantifiers": "对每个自然数 n<56，每种 K_n 边染色均没有副本。Ramsey 数取使全称染色命题成立的最小宿主阶，故至少为 56。在 n=56 时，任何普通副本的顶点嵌入都必为双射。",
+      "scope_and_credit": "新 README 第 13、32 行直接保留论文引言树阶下界在 a=b=27 的实例，Target 第 5 行把树阶与宿主阶相同落实为双射。树阶下界及该项的提问归于 Khamseh 与 Safareh。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自环不在边集内，两个端点的次序不产生两条边。常值染色和满射的边染色都被量化。其他宿主阶需另取参数。",
+      "clause": "all-three-colourings",
+      "conclusion": "任意纸面 K56 染色通过顶点和颜色重标得到一个 Lean 标记，Lean 标记也还原为这样的染色。该一一对应保持完整的全称范围。",
+      "definitions": "SimpleGraph.TopEdgeLabeling (Fin 56) (Fin 3) 是完全简单图的边到三元色集的标记。边以无向的两个不同端点表示，Fin 3 与纸面 [3] 可由标签加一互换。",
+      "dependencies": "用 Mathlib 的完全简单图、TopEdgeLabeling 和 Fin 的枚举，以及纸面有限简单图的边染色定义。",
+      "hypotheses": "宿主有 56 点，所有不同端点对成边，赋色为总函数。既允许省去某些颜色，也允许三种颜色都出现。",
+      "nonvacuity": "K56 共有 56·55/2=1540 条边。给全部边标 0 得到域内元素，也可在三条不同边上分别标 0、1、2 得到使用三色的元素。",
+      "quantifiers": "固定宿主和色集，先全称量化每个边染色，再在该染色之下选遗漏色和副本。换一个染色时允许改变两个见证。",
+      "scope_and_credit": "新 README 第 5、13、28、32 行和 Target 第 4 行保留 Khamseh 与 Safareh 定义 1.1 中的全部染色这一条件，并按其 Problem 9.1 第二句固定规模。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若整个宿主未使用 c，则 c 的颜色图为空，每个树副本均避开 c。若整个宿主三色皆用，仍可由某个副本漏掉其中一个颜色。",
+      "clause": "palette",
+      "conclusion": "可用颜色数恰为三，实际使用数可为一、二、三。对于副本，漏掉至少一色等价于其边标签集合大小至多为二。",
+      "definitions": "Fin 3 具有 0、1、2 三个元素。标记函数的陪域为这三个元素，满射性属于额外条件。颜色 c 的 labelGraph 包含标签恰为 c 的边。",
+      "dependencies": "用 Fin 3、完整边标记、labelGraph 的标签判据及有限色集计数。",
+      "hypotheses": "完全图无自环，边标签在换序时相同。原文第 1 页明确允许未用颜色，冻结量词的类型没有附加满射前提。",
+      "nonvacuity": "把每条边标为 0，或将一条边标为 1 而其余标为 0，可分别看到只用一色和只用两色的允许情形。色集始终含三个元素。",
+      "quantifiers": "对每个染色及每条无向边赋予恰好一个标签，该标签取自同一个三元色集。存在量词在随后针对副本挑选一个可能已在宿主用过的颜色。",
+      "scope_and_credit": "新 README 第 13、32 行与 Target 第 4 行一致。中文“三边染色”由同句的三种可用颜色逐边赋值来界定。允许某些颜色未用来自 Khamseh 与 Safareh 的引言，具体三色参数来自 Problem 9.1。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交换两个中心并交换其叶组给出同一无标号形状。Fin 27 标签只为叶子编号，每侧标签的取值为 0 至 26。同阶宿主上的双射确保没有未分配点。",
+      "clause": "copy-vertices",
+      "conclusion": "普通副本的顶点同构加上宿主包含给出双射。反之，给定双射并保留其像中的所有树边，在宿主中取这些边作为子图就得到一个与 D(27,27) 同构的副本。",
+      "definitions": "Bool 表示两个中心，内层两个 Fin 27 以不同分支标记两个叶集。顶点等价 copy 既是单射也是满射，给规定顶点类型的每一点一个宿主顶点。",
+      "dependencies": "用 Bool、两层 Sum、Fin、Equiv、普通子图同构及等势有限集中的单射满射性。",
+      "hypotheses": "两个叶集各 27 个点，与中心和另一组叶均不交。若已知普通子图同构于树，其顶点包含到 K56 是单射，且两边同为 56 点。",
+      "nonvacuity": "把两个中心映到 0、1，将左叶 i 映到 2+i，将右叶 i 映到 29+i，三段覆盖 0 至 55。这给出可具体检验的双射。",
+      "quantifiers": "对于每个染色，在选遗漏色的同一存在量词层选一个顶点双射，随后对全部树边沿用这个双射。反向对每个任意普通副本亦可选一个标号对应。",
+      "scope_and_credit": "新 README 第 13、32 行的两个中心和两个不交叶组对应 Target 第 5 至 6 行。树的定义来自 Khamseh 与 Safareh 引言，原文第二句指定平衡族中的这个参数。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中心与自身相等时前件为假，符合简单图无环。交换中心只改变书写顺序，无向边的标签相同。",
+      "clause": "central-edge",
+      "conclusion": "中心边的像必须避开 c。若该像恰具有 c 色，这组中心和该遗漏色无法见证目标。",
+      "definitions": "中心以 Bool false 和 true 表示。两个左支构成中心对，b≠d 恰好选中 false 到 true 及其反序，合为一条无向中心边。",
+      "dependencies": "用 Bool 的两个值、Sum 的左支、布尔不等式、双射的单射性及颜色图的邻接判据。",
+      "hypotheses": "原文的双星以一条中心边为骨架，副本的顶点映射为双射。其像端点不同。中心边与所有叶边用同一个遗漏色。",
+      "nonvacuity": "false 和 true 是不同的布尔值，中心边分支实际触发。常值为 0 的染色配 c=1 时，这条边满足避色检验。",
+      "quantifiers": "每个所选副本和遗漏色下，对所有顶点对检查蕴涵。对 Bool 左支的两个中心 b,d，在 b≠d 时施加避色条件。",
+      "scope_and_credit": "新 README 第 13、32 行的相邻性与 Target 第 8 行一致。中心边是 Khamseh 与 Safareh 原文中定义 D(a,b) 的起始部分。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每组编号从 0 到 26，两端编号都覆盖。任一叶和错误中心没有树邻接，任一叶和正确中心在两种书写方向上都有树邻接。",
+      "clause": "pendant-edges",
+      "conclusion": "对 54 条叶边，每一条的像都必须避开同一色。跨组中心与叶的配对使相应等式前件失败，恰好把这些额外宿主边排除在树边约束之外。",
+      "definitions": "match 左叶分支把带左叶标签的顶点接到 false 中心，右叶分支把带右叶标签的顶点接到 true 中心。两个分支都显式包含反序，得到两个各 27 条边的无向集合。",
+      "dependencies": "用内层和类型的区分、Fin 27 的基数、Bool 等式、双射和 labelGraph。",
+      "hypotheses": "两叶组不交，每个叶的指定中心唯一，树的剩余边为独立的中心边。各树边的像端点由双射保证不同。",
+      "nonvacuity": "左叶 0 与 false，右叶 26 与 true 给出两个实际触发的叶边实例。常值 0 的染色配 c=1 可同时满足全部叶边。",
+      "quantifiers": "对同一副本和遗漏色，在两个顺序上分别量化每个中心与每个叶。左叶以其 Fin 27 全称编号，并且右叶同样覆盖全部 27 个编号。",
+      "scope_and_credit": "新 README 第 13、32 行的两组叶约束对应 Target 第 9 至 10 行。挂叶结构由 Khamseh 与 Safareh 定义，每组二十七叶是作者所列固定项的参数。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K56 有 1540 条边，副本只有 55 条边。叶叶边及连接错误中心的边即使属于遗漏色也不妨碍副本。自环前件同样为假。",
+      "clause": "ordinary-subgraph",
+      "conclusion": "逐边避色的目标允许所有非树边任取颜色，包括诱导于像顶点集的额外边。将树邻接运输并选为子图的边集，可得到恰好一份树形副本。在颜色补图中的同一陈述可写为 (doubleStar 27).map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ。",
+      "definitions": "普通副本是与树同构的子图，可以从像顶点集中的宿主边任取恰好树边的像。匹配共有中心边、两组叶边和叶叶对四种情形，叶叶分支的树邻接为 False。",
+      "dependencies": "用树邻接匹配、SimpleGraph 的边保持映射、补图对不同点的非邻接判据、单射及图的子图边集定义。",
+      "hypotheses": "宿主为无向完全图，其普通副本可自由选边，像顶点不同由双射保证。对非树对，蕴涵的前件为假。",
+      "nonvacuity": "取任一双射，在其 55 条树边像上标 0，在至少一条非树边上标 1。此副本避开颜色 1，即使该颜色在同一个顶点集内出现。",
+      "quantifiers": "对固定染色的同一个双射和遗漏色，对源图的所有有序顶点对量化。只有树邻接前件成立时才检查边，反序重复检验同一个无向边。",
+      "scope_and_credit": "新 README 第 13、32 行的普通子图解释由 Target 第 6 至 12 行表达，来自 Khamseh 与 Safareh 对 colour-avoiding subgraph 的定义。其引理 2.2 对树邻接所给判据同样允许额外边。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L225-L242",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "树只用一色时可能有两个遗漏色，允许任取一个。树用两色时遗漏色唯一。若树边三色都用，则该副本无法成为所需见证。非树边可以使用遗漏色。",
+      "clause": "common-omitted-colour",
+      "conclusion": "见证成立当且仅当存在一个 c 和一个普通副本，其树边实际用色是 {0,1,2} 的真子集。同一染色的否证要求对每一个 c 与每一个潜在 copy 都有一条像树边使用 c。",
+      "definitions": "对不同端点 x,y，(coloring.labelGraph c).Adj x y 当且仅当 x–y 的标签为 c。像端点互异，所以否定这一邻接与颜色不等于 c 等价。",
+      "dependencies": "用 Fin 3、TopEdgeLabeling.labelGraph_adj、双射的单射性、树边无环性及有限色集的真子集判据。",
+      "hypotheses": "选定的颜色属于 Fin 3。copy 为双射，树边 u,v 端点不同。原文 colour-avoiding 要求存在某一个颜色在整个副本的边集中缺席。",
+      "nonvacuity": "常值染色为 0 时，任一双射及 c=1 给出有效的遗漏色和副本。上游反例在 K56 对任一 c 及任何候选双射都阻断全树避色，显示这个存在量词的实质性。",
+      "quantifiers": "先量化所有 K56 三色边染色。给定任一染色，存在同一组见证 c 与 f，随后才对任意树顶点 u、v 检查。每条树边的像都避开这次所选的同一个 c。精确否定是存在一个染色，使每个 c 和每个 f 都有一条树边的像取色 c。",
+      "scope_and_credit": "新 README 第 5、28 行及第 32 行“全体树边都避开同一种颜色”与 Target 第 5 至 12 行对应。共同避色是 Khamseh 与 Safareh 的 Definition 1.1 所用条件。对全部颜色和候选副本同时成立的反例归于 Trureturing。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ecdc0fdb421f22dfca4f6d3aac7c81956aeb79bc0f065c839bc6f827b592f7d",
+  "repository": "lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves",
+  "reviewer_operation": "site-review-2zzu6nlGA7Tx0YkVOY2MQWO3OriaD22_aRNkgAE5M10",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 首页作者为 Amir Khamseh 和 Mohammad Hassan Safareh，正式篇名为 On (t−1)-chromatic Ramsey number of double stars，版本标识为 arXiv:2612.18292v1，日期为 2026 年 12 月 11 日。重新提取 PDF 第 1、2、3、7、8 页，核对第 7 页印刷页码及第 9 节。Problem 9.1 第二句按数学排版转录为“Decide whether $R^{3}_{2}(D(a,a)) = 2a+2$ in the remaining balanced cases $2\\le a\\le9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 条件列出两组剩余整数，27 是第二组的右端点且不等于被排除的 15。取 a=b=27、t=3 得到本席位 R^3_2(D(27,27))=56。第一句要求在所有出现严格超额的叶数中取最小值。定理 1.3 的严格下界适用于 a∈{10,15} 或 a≥28。第 8 页的 Problem 9.2 另问渐近比值等问题。固定目录的 proved 回执登记的是比值极限存在性。PDF SHA-256 为 0d8225ac703a2fed6bfd0d990149726d6652a9aff0efb32de5f435a4c658349c，与 identity.json 一致。paper.txt SHA-256 为 ea0116c3ec416fb044697f0501598421caa68badc53401094f290ab07ee961e4，与前轮一致。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8\n\n复核使用原题号 L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves、记录 ID 6b20b3822b3d673d08892b92、登记修订 4、sourceRevision 79388017b161307b2106e14946a904613f3ed82d 及状态 awaiting_review。更正回执 HTTP 200 的 body 与冻结 admin-current.json 及 registered-context.json 的 body 相同。coordinates.json、review-context.json、原审核入口的公共字段及更正后的审核坐标一致，审核席位标识也相符。publishedRevision 为 1。与前轮 cd30fe3a12371f10b2f537043013ea299a45b16c 相比，题面英文、英文定义和目标代码逐字节一致。新 README 更正英文书目，并补入作者、定位、双语归功和中文题面、假设及来源。管理登记另把中文定义的避色范围写成共同避色。新 README 的 SHA-256 为 82ecb4acd02a19f960fa2d690939a66ec881899c5cedd866bf71972063d38cb5。当前和前轮的 Target.lean、实现交接的 Target.lean 及登记的 leanStatement 字节相同，SHA-256 为 fc32b4b1d34129d5680e2d2ec68556070e3cf52113f0b345d16fa7f9702d5e23。因此沿用前轮的数学条款与静态数学结论。 https://github.com/lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves/blob/79388017b161307b2106e14946a904613f3ed82d/README.md https://github.com/lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves/blob/79388017b161307b2106e14946a904613f3ed82d/lean/targets/proposition/Target.lean\n\n逐字检查以新 sourceRevision 的 README 为准。第 1、5、9、13 行对应登记英文题名、题面、来源与假设，题名核对含 Markdown 标题前缀。第 17、19、21、22 行对应作者、问题定位和双语归功，第 24 行登记前稿提交。第 28、32、36 行逐字等于登记中文题面、假设和来源。proposal 的九条 excerpt 均逐字出现在新 README 第 5 或第 13 行，每条 lean_fragment 也按原缩进逐字出现在当前 Target。第 5 与第 28 行的三个公式连顺序都相同，分别为 R^3_2(D(27,27))=56、K_{56}、D(27,27)。第 13 与第 32 行的公式多重集相同，最小 n 与 K_n 的语序随语言调整。两版都规定每侧二十七个互异叶顶点、无向完全图边的三元调色板、允许未用颜色、普通子图副本、同一个共同遗漏色和树阶下界。中文的“三边染色”由逐条边在三种可用颜色中择一的定义释义。第 32 行“全体树边都避开同一种颜色”与英文 omitting a colour 及中英文题面的量词精确对应。 https://github.com/lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves/blob/79388017b161307b2106e14946a904613f3ed82d/README.md#L1-L36 https://github.com/lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves/blob/79388017b161307b2106e14946a904613f3ed82d/lean/targets/proposition/Target.lean#L3-L12\n\n回执和现存管理对象的 content.references 中有三条引用。第一条实际保存 role=open-as-of、asOf=2026-12-11，按该版论文的发布日期和第 7 页记录原题。origin.proposers 保存两位论文作者，origin.year 为 2026，中英文 locator 都定位 Problem 9.1 第二句的二十七叶情形，且 URL 指向固定版 PDF 第 7 页。第二条指向同版 PDF 第 1 页 Definition 1.1 和树阶下界。第三条指向固定 Trureturing 版本的 BlowupLowerBound.lean 第 127 至 144 行。后两条实存字段中均无 role 和 asOf，分别承担定义背景与解答依据的文献用途。preview.references 同样只在第一条保留 role 和 asOf。前两条中英 citation 用作者、版本化 arXiv 标识和日期识别论文，完整正式篇名已在新 README 和登记的两种来源说明恢复，原先的描述性篇名已移除。targetRegistration.kind 为 open-question，authors 与原题引用的 origin 相同。保存的标签和学科与前轮相同。引言将 Ramsey 参数的推广归功于 Erdős、Hajnal 和 Rado，论文提问与树阶下界归于 Khamseh 与 Safareh，团队反例按已存 priorCredit 归于 Trureturing。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144 https://github.com/lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves/blob/79388017b161307b2106e14946a904613f3ed82d/README.md#L7-L36\n\n令 P(n) 表示每个 K_n 的三色边染色都含有一个普通 D(27,27) 副本，其所有树边共同避开某个颜色。Definition 1.1 取使 P(n) 成立的最小 n。Corollary 3.2 给出 R^3_2(D(27,27))≤3×27+2=83，保证最小值存在。将 K_n 中的染色限制到任意 m 个顶点，得到 m≤n 时 P(m) 蕴涵 P(n)。树有 2+27+27=56 个顶点及 55 条边，较小的宿主连未染色的树也容纳不了，所以 R^3_2(D(27,27))≥56。R=56 由定义推出 P(56)，而 P(56) 给 R≤56，与树阶下界合起来也推出等式。固定一份染色和一个颜色时，任何普通副本给出单射，等势的两个有限顶点集使这个单射为双射。给定这样的双射，取 55 条树边的像作为子图边集，就得到普通副本。因像端点互异，在颜色图中不邻接恰好表示该边标签异于所选颜色。约束只作用于树邻接对。冻结目标在全称染色之后选择一个颜色及一个双射，再逐条树边使用同一颜色，故与 P(56) 双向对应。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=3 https://arxiv.org/pdf/2612.18292v1#page=7 https://github.com/lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves/blob/79388017b161307b2106e14946a904613f3ed82d/lean/targets/proposition/Target.lean#L4-L12\n\n团队解答固定在 Trureturing 的 521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f。BlowupLowerBound.lean、SixLeafWitness.lean 的 SHA-256 分别为 9b011acff8fb361b47a882ba5260706209d919f5c39d629c5b182c7232d307f6、64ae585d9039ca698f14976fc9b8b77b3a3512c2d7a17b7857fa4532ff8690b9，Git blob 分别为 5863b768dd5f32db1c0aa2984f8646ad19974993、77d29dc017d5b6922630a78072dcf5352c2440d8，均与交接相符。exists_no_spanning_copy 对每个自然数 a≥6 给出 K_(2a+2) 的一个三色边染色，使任意 c 和任意顶点双射都无法给出占满宿主的避色副本。代入 a=27，前提 6≤27 成立，Coloring 27 正是冻结量词的染色类型。上游 doubleStar 的四种邻接匹配与 Target 第 7 至 11 行相同。交接 Solution.lean 的 SHA-256 为 cfaf343fdb66efb77ec74d688675a412e04417770a5cc5f18870dfe193d6c303。静态核对 wishpool_disproof 时，假定冻结全称命题并取上述反例染色，可得到一个遗漏色和一个顶点双射。由双射的单射性，树边两端的像互异。目标给出的非邻接遂转为补图邻接，逐边推出 (doubleStar 27).map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ，构成已被禁止的 HasSpanningCopy。此特化覆盖冻结目标的全部条件。 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L225-L242\n\nSixLeafWitness.result 直接处理 a=6、K14。exists_six_witness 的基表证书对每个颜色及每对不同基点判定中心边取该色或存在一个该色的共同邻点。膨胀把顶点按模 14 分组，组间沿用基表，同组边赋色 0。若中心来自不同组且中心边避色，基表给出第三组作为该色的共同邻组。若中心同组且中心边避色，取任一不同基点，证书保证共享基点有一个该色的邻点，故同样得到两中心的一个共同邻组。该组的顶点均与两个中心通过所选色相连，既不能作中心，也不能作任何一侧的叶。按前轮的方法从固定表独立枚举每个颜色和所有候选中心对。中心边避开该色时，三个颜色各自的最少共同邻点数在 K14 为 (1,1,1)，在 K56 和 K59 都为 (4,4,4)。K56 允许另留零个顶点，K59 可另留三个，都少于四，因此两个规模均给出反例。 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L301-L381 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L154\n\n更一般的 exists_blowup_avoiding 对每个自然数 a 给出阶 n=2a+1+⌊(2a+1)/13⌋ 的染色，排除以任意顶点单射表示的普通避色副本。a≥6 时可把该染色限制到树阶，得到 exists_no_spanning_copy。exists_blowup_linear_excess 在 a≥13 时还给出 2a+2<n 及 28a<13(n+1)，用于 Problem 9.2 的线性超额子问。本席位的 a=27 给 n=55+4=59，并满足 56<59、756<780。K59 反例和论文上界合起来给出 60≤R^3_2(D(27,27))≤83，足以否证等号。此处批准的是这一固定席位的来源、引文更正及数学对应。团队解答的核对依据为固定源、静态桥接和有限计数。实现交接所记的上游源绑定诊断仍未完成，本题仓的内核编译与平台验收也未在本次复核取得。 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L154 https://arxiv.org/pdf/2612.18292v1#page=3 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/issues/44314#issuecomment-7712135803",
+  "source_digest": "82ecb4acd02a19f960fa2d690939a66ec881899c5cedd866bf71972063d38cb5",
+  "target_id": "proposition"
+}
