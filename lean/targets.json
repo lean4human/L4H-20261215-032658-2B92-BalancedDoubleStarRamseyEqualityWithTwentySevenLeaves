@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fc32b4b1d34129d5680e2d2ec68556070e3cf52113f0b345d16fa7f9702d5e23",
+      "source": {
+        "revision": "cd30fe3a12371f10b2f537043013ea299a45b16c",
+        "path": "README.md",
+        "sha256": "c019acd51feee9f65e9953cd4f6e04e3d1a1337b12c3983eab8fcb0353a5f3a8",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, section nine, the case of twenty-seven leaves in the second sentence of Problem Nine dot One",
+        "prior_credit": "Khamseh and Safareh asked for this case as part of their classification and supplied the tree-order lower bound. Trureturing supplies the counterexample via its blow-up theorem at the spanning order.\nKhamseh 与 Safareh 在分类问题中提出此项，并给出树阶下界。Trureturing 的膨胀定理在树阶上给出反例染色。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Decide whether $R^3_2(D(27,27))=56$. Equivalently, prove or refute that for every three-colouring of the edges of $K_{56}$ there exist a copy of $D(27,27)$ and a colour that is absent from all edges of that copy.",
+          "title": "Three-colour Ramsey equality for a balanced double star with twenty-seven leaves per centre",
+          "value": "This resolves the original classification at twenty-seven leaves per centre by testing whether the order of the tree already forces a colour-avoiding copy."
+        },
+        "zh": {
+          "statement": "判定 $R^3_2(D(27,27))=56$ 是否成立。等价地，证明或否证下述命题：对完全图 $K_{56}$ 的任意三边染色，存在一个 $D(27,27)$ 的副本和一种颜色，使该副本的每条边都避开这种颜色。",
+          "title": "每侧二十七叶的平衡双星是否达到三色避色拉姆齐下界",
+          "value": "此项判定原分类中每侧二十七叶时，树本身的阶数是否足以保证三边染色下的避色副本。"
+        }
+      }
+    }
+  }
 }
