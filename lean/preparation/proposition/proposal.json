@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Decide whether $R^3_2(D(27,27))=56$.",
+      "id": "ramsey-equality",
+      "lean_fragment": "  ∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 56) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 27 ⊕ Fin 27)) ≃ Fin 56),\n      ∀ u v : Bool ⊕ (Fin 27 ⊕ Fin 27),\n        (match u, v with\n         | .inl b, .inl d => b ≠ d\n         | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n         | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n         | .inr _, .inr _ => False) →\n        ¬ (coloring.labelGraph omitted).Adj (copy u) (copy v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree has $56$ vertices, so $R^3_2(D(27,27))\\ge 56$.",
+      "id": "tree-order-lower-bound",
+      "lean_fragment": "copy : (Bool ⊕ (Fin 27 ⊕ Fin 27)) ≃ Fin 56",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every three-colouring of the edges of $K_{56}$",
+      "id": "all-three-colourings",
+      "lean_fragment": "∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 56) (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A three-colouring assigns one of three available colours to every edge, with unused colours allowed.",
+      "id": "palette",
+      "lean_fragment": "SimpleGraph.TopEdgeLabeling (Fin 56) (Fin 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree $D(27,27)$ consists of two adjacent centres with disjoint sets of twenty-seven pendant leaves attached to the two centres.",
+      "id": "copy-vertices",
+      "lean_fragment": "copy : (Bool ⊕ (Fin 27 ⊕ Fin 27)) ≃ Fin 56",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two adjacent centres",
+      "id": "central-edge",
+      "lean_fragment": "| .inl b, .inl d => b ≠ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "disjoint sets of twenty-seven pendant leaves attached to the two centres",
+      "id": "pendant-edges",
+      "lean_fragment": "| .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n         | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy is a subgraph isomorphic to the tree and need not be induced.",
+      "id": "ordinary-subgraph",
+      "lean_fragment": "∀ u v : Bool ⊕ (Fin 27 ⊕ Fin 27),\n        (match u, v with\n         | .inl b, .inl d => b ≠ d\n         | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n         | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n         | .inr _, .inr _ => False) →\n        ¬ (coloring.labelGraph omitted).Adj (copy u) (copy v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a colour that is absent from all edges of that copy",
+      "id": "common-omitted-colour",
+      "lean_fragment": "∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 27 ⊕ Fin 27)) ≃ Fin 56),\n      ∀ u v : Bool ⊕ (Fin 27 ⊕ Fin 27),\n        (match u, v with\n         | .inl b, .inl d => b ≠ d\n         | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n         | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n         | .inr _, .inr _ => False) →\n        ¬ (coloring.labelGraph omitted).Adj (copy u) (copy v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-79388017b161307b2106e14946a904613f3ed82d",
+  "reading": {
+    "en": {
+      "contribution": "In each colouring, the registered proposition asks for a copy whose tree edges all miss one common colour. Any such copy would use all fifty-six vertices. The team found a colouring that rules out every such copy at that order. Its construction also works on fifty-nine vertices, so the Ramsey number is at least sixty.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed this case in Problem 9.1 and gave the tree-order lower bound. The Trureturing team supplied the counterexample by expanding a colouring on fourteen vertices.",
+      "motivation": "Khamseh and Safareh ask which balanced double stars are forced by every three-colouring of a complete graph with just enough vertices for the tree. With twenty-seven leaves at each centre, that means testing the complete graph on fifty-six vertices.",
+      "statement": "Decide whether $R^3_2(D(27,27))=56$. Equivalently, prove or refute that for every three-colouring of the edges of $K_{56}$ there exist a copy of $D(27,27)$ and a colour that is absent from all edges of that copy.",
+      "title": "Three-colour Ramsey equality for a balanced double star with twenty-seven leaves per centre"
+    },
+    "zh": {
+      "contribution": "冻结命题要求在每次染色中找到一个副本，使它的所有树边都避开同一种颜色。这样的副本会用到全部五十六个顶点。团队构造的染色排除了这个规模上的所有避色副本。同一构造在五十九个顶点上也排除了避色副本，因此拉姆齐数至少为六十。",
+      "credit": "Amir Khamseh 与 Mohammad Hassan Safareh 在问题九点一中提出这一情形，并给出树阶下界。Trureturing 团队把十四个顶点上的染色扩展成反例。",
+      "motivation": "Khamseh 与 Safareh 问，完全图的顶点数恰好只够放下平衡双星时，哪些双星在任意三色边染色中都必有避色副本。每侧二十七叶时，要检验的是五十六个顶点的完全图。",
+      "statement": "判定 $R^3_2(D(27,27))=56$ 是否成立。等价地，证明或否证下述命题：对完全图 $K_{56}$ 的任意三边染色，存在一个 $D(27,27)$ 的副本和一种颜色，使该副本的每条边都避开这种颜色。",
+      "title": "每侧二十七叶的平衡双星是否达到三色避色拉姆齐下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves",
+  "review_scope": {
+    "boundary_cases": "27 是原文第二组的包含端点。宿主阶数至多 55 时放不下树。阶 56 恰好使每个嵌入为满射。任何颜色的颜色类可以为空，同一棵树使用一种颜色也满足存在遗漏色的条件。额外宿主顶点涉及普通单射嵌入。",
+    "correspondence": {
+      "conclusion": "对每个这样的染色，存在一个与该染色相应的颜色与一个双星副本，使这个副本的每条树边都避开该色。这一全称命题成立当且仅当 Ramsey 数等于 56。",
+      "correspondence": "新冻结 README 第 5、28 行写出同一等式和全称染色命题，第 13、32 行给出相同的定义与树阶下界。中文明确要求全体树边共同避开一种颜色。Target 第 4 行量化染色，第 5 行在每次染色下给出一个颜色与一个双射，第 6 至 12 行对所有树边检查同一个颜色。 https://github.com/lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves/blob/79388017b161307b2106e14946a904613f3ed82d/README.md#L5 https://github.com/lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves/blob/79388017b161307b2106e14946a904613f3ed82d/README.md#L28-L32 https://github.com/lean4human/L4H-20261215-032658-2B92-BalancedDoubleStarRamseyEqualityWithTwentySevenLeaves/blob/79388017b161307b2106e14946a904613f3ed82d/lean/targets/proposition/Target.lean#L4-L12",
+      "definitions": "定义 1.1 把 $R^t_{t-1}(G)$ 定为所有 $K_n$ 的 $t$ 色边染色都含有一个漏掉至少一色的 $G$ 副本的最小阶。$D(a,b)$ 由中心边和分别挂在两个中心的 $a,b$ 条叶边构成。取 $t=3$、$a=b=27$，一个漏色副本是普通子图拷贝，其 55 条树边避开同一色，副本顶点之间的额外宿主边自由着色。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "hypotheses": "宿主是有 56 个顶点的无向完全图，边取三个可用颜色之一，允许某色未使用。两个中心各有 27 个叶子，且两叶集和中心互异。固定命题对所给阶数的全部染色量化。",
+      "reviewer": "site-review-2zzu6nlGA7Tx0YkVOY2MQWO3OriaD22_aRNkgAE5M10",
+      "scope": "本席位对应论文 Problem 9.1 第二句的 a=27。第二句列出的叶数是两组整数的并集。第一句询问首次超过树阶的叶数。定理 1.3 已给出 a=10、a=15 和每个 a≥28 的严格下界。第 8 页 Problem 9.2 询问渐近比值、线性超额和其他参数范围。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+      "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 在 2026 年 12 月 11 日的 arXiv:2612.18292v1 第 7 页第 9 节提出本题。Problem 9.1 第二句为“Decide whether $R^{3}_{2}(D(a,a)) = 2a+2$ in the remaining balanced cases $2\\le a\\le9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 其中第二组包含右端点 27，且排除的叶数仅为 15。代入 a=27 得到等式右边 2×27+2=56。 https://arxiv.org/pdf/2612.18292v1#page=7"
+    },
+    "dependencies": "Target 直接导入 Mathlib，使用 SimpleGraph.TopEdgeLabeling、labelGraph、Fin、Bool、Sum、Equiv 和树邻接匹配。数学对应依赖定义 1.1、树阶计数、有限 Ramsey 数存在性、染色限制及等势有限集上的单射必为双射。反例应用依赖固定 Trureturing 膨胀定理，交接 Solution.lean 给出到本目标否定的静态桥接。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+    "domains": "纸面的顶点编号和颜色编号可自由重标。Lean 用 Fin 56 表示宿主顶点，以 Fin 3 表示颜色，以 Bool ⊕ (Fin 27 ⊕ Fin 27) 表示两个中心及带不同标签的两组叶子。Ramsey 定义中的 n 遍历有限宿主阶，冻结目标只实例化 n=56。",
+    "nonvacuity": "K56 有 1540 条无向边，常值边染色与三色皆出现的染色均存在。常值染色可配任一未用颜色与任一顶点双射，因而能满足该实例。上游膨胀给出一个无法为任何颜色找出副本的染色，展示全称命题有实质性内容。",
+    "preparer": "site-publication-79388017b161307b2106e14946a904613f3ed82d",
+    "reviewer": "site-review-2zzu6nlGA7Tx0YkVOY2MQWO3OriaD22_aRNkgAE5M10",
+    "source_sha256": "82ecb4acd02a19f960fa2d690939a66ec881899c5cedd866bf71972063d38cb5",
+    "target_digest": "fc32b4b1d34129d5680e2d2ec68556070e3cf52113f0b345d16fa7f9702d5e23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Page seven, section nine, the case of twenty-seven leaves in the second sentence of Problem Nine dot One",
+    "path": "README.md",
+    "prior_credit": "Khamseh and Safareh asked for this case as part of their classification and supplied the tree-order lower bound. Trureturing supplies the counterexample via its blow-up theorem at the spanning order.\nKhamseh 与 Safareh 在分类问题中提出此项，并给出树阶下界。Trureturing 的膨胀定理在树阶上给出反例染色。",
+    "revision": "79388017b161307b2106e14946a904613f3ed82d",
+    "sha256": "82ecb4acd02a19f960fa2d690939a66ec881899c5cedd866bf71972063d38cb5"
+  },
+  "source_digest": "82ecb4acd02a19f960fa2d690939a66ec881899c5cedd866bf71972063d38cb5",
+  "sources": {
+    "README.md": {
+      "sha256": "82ecb4acd02a19f960fa2d690939a66ec881899c5cedd866bf71972063d38cb5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 56) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 27 ⊕ Fin 27)) ≃ Fin 56),\n      ∀ u v : Bool ⊕ (Fin 27 ⊕ Fin 27),\n        (match u, v with\n         | .inl b, .inl d => b ≠ d\n         | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n         | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n         | .inr _, .inr _ => False) →\n        ¬ (coloring.labelGraph omitted).Adj (copy u) (copy v)\n",
+    "state": "preparing",
+    "target_digest": "fc32b4b1d34129d5680e2d2ec68556070e3cf52113f0b345d16fa7f9702d5e23"
+  },
+  "target_id": "proposition"
+}
